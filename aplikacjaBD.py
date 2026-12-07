@@ -1,0 +1,153 @@
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+import random
+
+# Funkcja do rysowania koła
+def rysuj_kolo(ax, x, y, r, kolor):
+    kolo = patches.Circle((x, y), r, color=kolor)
+    ax.add_patch(kolo)
+
+# Funkcja do rysowania prostokąta
+def rysuj_prostokat(ax, x, y, szer, wys, kolor):
+    prostokat = patches.Rectangle((x, y), szer, wys, color=kolor)
+    ax.add_patch(prostokat)
+
+# Tworzenie świątecznego tła
+fig, ax = plt.subplots(figsize=(10, 10))
+ax.set_facecolor("#10294D")
+fig.patch.set_facecolor("#10294D")
+
+# Rysowanie choinek w tle
+for x in [-4, 4]:
+    rysuj_prostokat(ax, x - 0.15, -3, 0.3, 1, "#654321")
+
+    for y in [-2, -1, 0]:
+        trojkat = patches.Polygon(
+            [(x, y + 1.5), (x - 1, y), (x + 1, y)],
+            color="#087A35"
+        )
+        ax.add_patch(trojkat)
+
+# Rysowanie płatków śniegu
+for i in range(100):
+    x = random.uniform(-5, 5)
+    y = random.uniform(-5, 5)
+    rozmiar = random.uniform(0.02, 0.07)
+
+    if i % 2 == 0:
+        kolor_sniegu = "white"
+    else:
+        kolor_sniegu = "#BDEBFF"
+
+    rysuj_kolo(ax, x, y, rozmiar, kolor_sniegu)
+
+# Rysowanie worka z prezentami
+rysuj_kolo(ax, 2.8, -0.5, 1.1, "#8B4513")
+rysuj_kolo(ax, 2.8, 0.5, 0.45, "#A0522D")
+
+# Ozdobna wstążka na worku
+rysuj_prostokat(ax, 2.7, -1.4, 0.2, 1.8, "gold")
+
+# Czerwony strój Mikołaja
+rysuj_prostokat(ax, -1.3, -2.5, 2.6, 3.5, "red")
+
+# Biały pas na stroju
+rysuj_prostokat(ax, -1.3, -1.5, 2.6, 0.3, "white")
+
+# Czarny pasek
+rysuj_prostokat(ax, -1.3, -1.8, 2.6, 0.3, "black")
+
+# Złota klamra
+rysuj_prostokat(ax, -0.25, -1.8, 0.5, 0.3, "gold")
+
+# Głowa Mikołaja
+rysuj_kolo(ax, 0, 1.7, 1.0, "#FFD0A0")
+
+# Uszy
+rysuj_kolo(ax, -0.95, 1.6, 0.2, "#FFD0A0")
+rysuj_kolo(ax, 0.95, 1.6, 0.2, "#FFD0A0")
+
+# Oczy
+rysuj_kolo(ax, -0.35, 1.9, 0.09, "black")
+rysuj_kolo(ax, 0.35, 1.9, 0.09, "black")
+
+# Nos
+rysuj_kolo(ax, 0, 1.55, 0.16, "#E67E75")
+
+# Broda
+broda = patches.Polygon(
+    [(-0.8, 1.3), (-0.7, 0.4), (0, -0.2),
+     (0.7, 0.4), (0.8, 1.3), (0.4, 1.1),
+     (0, 1.25), (-0.4, 1.1)],
+    color="white"
+)
+ax.add_patch(broda)
+
+# Wąsy
+rysuj_kolo(ax, -0.2, 1.35, 0.22, "white")
+rysuj_kolo(ax, 0.2, 1.35, 0.22, "white")
+
+# Czapka Mikołaja
+czapka = patches.Polygon(
+    [(-0.9, 2.3), (0.8, 2.3), (0.5, 3.5)],
+    color="red"
+)
+ax.add_patch(czapka)
+
+# Białe obszycie czapki
+rysuj_prostokat(ax, -0.95, 2.25, 1.9, 0.25, "white")
+
+# Pompon na czapce
+rysuj_kolo(ax, 0.5, 3.5, 0.22, "white")
+
+# Ręce Mikołaja – naturalniejsze ramiona
+ramie_lewe = patches.FancyBboxPatch(
+    (-2.1, -0.5), 1.0, 0.35,
+    boxstyle="round,pad=0.1,rounding_size=0.2",
+    color="red"
+)
+ax.add_patch(ramie_lewe)
+
+ramie_prawe = patches.FancyBboxPatch(
+    (1.1, -0.5), 1.0, 0.35,
+    boxstyle="round,pad=0.1,rounding_size=0.2",
+    color="red"
+)
+ax.add_patch(ramie_prawe)
+
+# Białe mankiety
+rysuj_prostokat(ax, -2.0, -0.65, 0.35, 0.3, "white")
+rysuj_prostokat(ax, 1.65, -0.65, 0.35, 0.3, "white")
+
+# Dłonie
+rysuj_kolo(ax, -2.1, -0.5, 0.22, "#FFD0A0")
+rysuj_kolo(ax, 2.1, -0.5, 0.22, "#FFD0A0")
+
+# Nogi
+rysuj_prostokat(ax, -0.9, -3.2, 0.75, 0.9, "red")
+rysuj_prostokat(ax, 0.15, -3.2, 0.75, 0.9, "red")
+
+# Czarne buty
+rysuj_kolo(ax, -0.5, -3.3, 0.4, "black")
+rysuj_kolo(ax, 0.5, -3.3, 0.4, "black")
+
+# Białe futerko przy butach
+rysuj_prostokat(ax, -0.9, -2.9, 0.75, 0.2, "white")
+rysuj_prostokat(ax, 0.15, -2.9, 0.75, 0.2, "white")
+# Rękawiczki
+rysuj_kolo(ax, -1.5, -0.5, 0.22, "#FFD0A0")
+rysuj_kolo(ax, 1.5, -0.5, 0.22, "#FFD0A0")
+
+# Napis świąteczny
+ax.text(0, 4.3, "WESOŁYCH ŚWIĄT!",
+        fontsize=22, color="gold",
+        ha="center", fontweight="bold")
+
+# Ustawienia wykresu
+ax.set_xlim(-5, 5)
+ax.set_ylim(-5, 5)
+ax.set_aspect("equal")
+ax.axis("off")
+
+# Wyświetlenie gotowego rysunku
+plt.show()
